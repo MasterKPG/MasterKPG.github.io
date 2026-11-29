@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { LangProvider, useLang } from '@/lib/i18n'
-import { COPY, CONTACT, OTHER_PROJECTS, PROJECTS, type Project } from '@/lib/content'
+import { COPY, CONTACT, PROJECTS, type Project } from '@/lib/content'
 import { A, EntryHead, LangSwitch, More, RichText, list } from '@/lib/ui'
 import { CV, type CvEntry } from '@/cv/cv-data'
 
@@ -12,7 +12,11 @@ function ProjectEntry({ p }: { p: Project }) {
   return (
     <article id={`project-${p.id}`} className="entry">
       <EntryHead title={t(p.title)} date={date} sub={list(t, p.tags)} />
-      {p.note && <p>{t(p.note)}</p>}
+      {p.note && (
+        <p>
+          <RichText value={p.note} />
+        </p>
+      )}
       <More>
         <p>{t(p.description)}</p>
         {p.video ? (
@@ -74,14 +78,14 @@ function Page() {
   }, [])
 
   return (
-    <>
+    <div className="page">
       <nav className="bar">
         <LangSwitch />
       </nav>
 
       <header className="title">
         <h1>{CV.name}</h1>
-        <p>{t(COPY.role)}</p>
+        <p className="large">{t(COPY.role)}</p>
         <p>
           <A href={`mailto:${CONTACT.email}`}>{CONTACT.email}</A> · <A href={CONTACT.github}>GitHub</A> ·{' '}
           <A href={CONTACT.linkedin}>LinkedIn</A> · <a href="cv/">{t(COPY.cv)}</a>
@@ -91,32 +95,34 @@ function Page() {
       <main>
         <section id="projects">
           <h2>{t(COPY.projects)}</h2>
-          {PROJECTS.map((p) => (
-            <ProjectEntry key={p.id} p={p} />
-          ))}
-          <h2 className="sub">{t(COPY.other)}</h2>
-          {OTHER_PROJECTS.map((p) => (
-            <ProjectEntry key={p.id} p={p} />
-          ))}
+          <div className="grid">
+            {PROJECTS.map((p) => (
+              <ProjectEntry key={p.id} p={p} />
+            ))}
+          </div>
         </section>
 
         <section id="experience">
           <h2>{t(COPY.experience)}</h2>
-          {CV.experience.map((e, i) => (
-            <CvRow key={i} e={e} />
-          ))}
+          <div className="grid">
+            {CV.experience.map((e, i) => (
+              <CvRow key={i} e={e} />
+            ))}
+          </div>
         </section>
 
         <section id="education">
           <h2>{t(COPY.education)}</h2>
-          {CV.education.map((e, i) => (
-            <CvRow key={i} e={e} />
-          ))}
+          <div className="grid">
+            {CV.education.map((e, i) => (
+              <CvRow key={i} e={e} />
+            ))}
+          </div>
         </section>
 
         <section id="skills">
           <h2>{t(COPY.skills)}</h2>
-          <dl>
+          <dl className="grid">
             {[...CV.skills, CV.languages].map((s) => (
               <div key={s.label.en}>
                 <dt>{t(s.label)}</dt>
@@ -126,7 +132,7 @@ function Page() {
           </dl>
         </section>
       </main>
-    </>
+    </div>
   )
 }
 

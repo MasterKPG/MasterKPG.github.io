@@ -1,4 +1,5 @@
 import type { Bi, Term } from './i18n'
+import type { Rich } from '@/cv/cv-data'
 
 /* All portfolio copy and projects. Experience, education and skills come from the CV data
    (src/cv/cv-data.ts), so they are written once.
@@ -18,7 +19,7 @@ export interface Project {
   inProgress?: boolean
   tags: Term[]
   /** Award or press, shown without opening the details. */
-  note?: Bi
+  note?: Rich
   description: Bi
   links?: ProjectLink[]
   cover?: string
@@ -34,10 +35,19 @@ export const PROJECTS: Project[] = [
     period: { en: 'Nov 2026 to present', fr: "Nov. 2026 à aujourd'hui" },
     inProgress: true,
     tags: ['Rust', 'wgpu', 'winit', 'AccessKit'],
-    note: {
-      en: 'Reached #1 on two Reddit communities and was featured on several Rust development sites.',
-      fr: 'Arrivé n°1 sur deux communautés Reddit et présenté sur plusieurs sites de développement Rust.',
-    },
+    note: [
+      { en: 'Reached #1 on ', fr: 'Arrivé n°1 sur ' },
+      {
+        text: { en: 'r/coolgithubprojects', fr: 'r/coolgithubprojects' },
+        href: 'https://www.reddit.com/r/coolgithubprojects/comments/1y5lwr6/liquid_glass_in_rust/',
+      },
+      { en: ' and ', fr: ' et ' },
+      {
+        text: { en: 'r/madeinrust', fr: 'r/madeinrust' },
+        href: 'https://www.reddit.com/r/madeinrust/comments/1y5lwok/liquid_glass_in_rust/',
+      },
+      { en: ', featured on several Rust development sites.', fr: ', présenté sur plusieurs sites de développement Rust.' },
+    ],
     description: {
       en: 'A GPU rendered UI framework for Rust in the style of Liquid Glass, with an immediate mode API like egui. Glass refracts, blurs and tints whatever is behind it, including other glass, and shapes fuse like drops of liquid. All motion runs on springs. Keyboard focus, screen readers through AccessKit, text fields with undo and input methods, drag and drop, and lists of any length. It redraws only what changed, so an idle window uses no CPU. Published on crates.io under MIT or Apache-2.0.',
       fr: "Un framework d'interface pour Rust rendu sur GPU dans le style Liquid Glass, avec une API en mode immédiat comme egui. Le verre réfracte, floute et teinte ce qui se trouve derrière lui, y compris d'autre verre, et les formes fusionnent comme des gouttes. Toutes les animations reposent sur des ressorts. Focus clavier, lecteurs d'écran via AccessKit, champs de texte avec annulation et méthodes de saisie, glisser-déposer et listes de toute longueur. Il ne redessine que ce qui change, donc une fenêtre au repos n'utilise pas le CPU. Publié sur crates.io sous licence MIT ou Apache-2.0.",
@@ -186,10 +196,6 @@ export const PROJECTS: Project[] = [
       fr: "Un moteur auto-hébergé qui collecte et analyse des posts de X à partir de sa propre session connectée, sans proxy ni mot de passe stocké. Il lit les réponses GraphQL de l'application web de X, les stocke dans SQLite ou PostgreSQL, compte les auteurs distincts par mot-clé, note les comptes qui semblent automatisés et regroupe les campagnes copiées-collées. Bibliothèque Python, API HTTP et CLI. Il fournit la lecture sociale de Neurolith. Un projet pédagogique.",
     },
   },
-]
-
-/** Smaller projects, listed after the main ones. */
-export const OTHER_PROJECTS: Project[] = [
   {
     id: 'parking-sim',
     title: { en: 'Multi-process parking simulator', fr: 'Simulateur de parking multi-processus' },
@@ -287,7 +293,6 @@ export const COPY = {
     fr: "Élève ingénieur en informatique et systèmes embarqués à l'ENSSAT, Lannion.",
   },
   projects: { en: 'Projects', fr: 'Projets' },
-  other: { en: 'Other projects', fr: 'Autres projets' },
   experience: { en: 'Experience', fr: 'Expérience' },
   education: { en: 'Education', fr: 'Formation' },
   skills: { en: 'Skills', fr: 'Compétences' },

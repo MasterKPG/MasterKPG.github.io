@@ -1,8 +1,11 @@
 import type { ReactNode } from 'react'
 import { useLang } from '@/lib/i18n'
 import { COPY } from '@/lib/content'
-import { EntryHead, LangSwitch, RichText } from '@/lib/ui'
+import { LangSwitch, RichText } from '@/lib/ui'
 import { CV, type CvEntry } from './cv-data'
+
+/* One long A4 sheet set like latex/cv_*.tex: same width, margins and sizes, so the PDF reads as
+   this page cut into pages. */
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -13,11 +16,22 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
   )
 }
 
+/** The \entry macro: bold title, then the place in italics with the dates flush right. */
 function Entry({ e }: { e: CvEntry }) {
   const { t } = useLang()
   return (
-    <div className="entry">
-      <EntryHead title={<RichText value={e.title} />} date={t(e.date)} sub={<RichText value={e.org} />} />
+    <div className="cv-entry">
+      <p>
+        <b>
+          <RichText value={e.title} />
+        </b>
+      </p>
+      <p className="cv-line">
+        <i>
+          <RichText value={e.org} />
+        </i>
+        {t(e.date) && <span>{t(e.date)}</span>}
+      </p>
       {e.bullets && (
         <ul>
           {e.bullets.map((b, i) => (
@@ -37,40 +51,42 @@ export function CvPage() {
 
   return (
     <>
-      <nav className="bar">
-        <a href="../">{t(COPY.portfolio)}</a>
+      <nav className="bar cv-bar">
+        <a className="btn" href="../">
+          {t(COPY.portfolio)}
+        </a>
         <span>
-          <a href={`../${CV.pdf[lang]}`} download>
+          <LangSwitch />
+          <a className="btn" href={`../${CV.pdf[lang]}`} download>
             {t(COPY.pdf)}
-          </a>{' '}
-          · <LangSwitch />
+          </a>
         </span>
       </nav>
 
-      <header className="title">
-        <h1>{CV.name}</h1>
-        <p className="large">{t(CV.headline)}</p>
-        {CV.contact.map((line) => (
-          <p key={line[0].label}>
-            {line.map((c, i) => (
-              <span key={c.label}>
-                {i > 0 && ' · '}
-                {c.href ? (
-                  <a href={c.href} target={c.href.startsWith('http') ? '_blank' : undefined} rel="noreferrer">
-                    {c.label}
-                  </a>
-                ) : (
-                  c.label
-                )}
-              </span>
-            ))}
-          </p>
-        ))}
-      </header>
+      <article className="sheet" lang={lang}>
+        <header className="cv-head">
+          <h1>{CV.name}</h1>
+          <p className="cv-headline">{t(CV.headline)}</p>
+          {CV.contact.map((line) => (
+            <p key={line[0].label}>
+              {line.map((c, i) => (
+                <span key={c.label}>
+                  {i > 0 && <span className="dot"> · </span>}
+                  {c.href ? (
+                    <a href={c.href} target={c.href.startsWith('http') ? '_blank' : undefined} rel="noreferrer">
+                      {c.label}
+                    </a>
+                  ) : (
+                    c.label
+                  )}
+                </span>
+              ))}
+            </p>
+          ))}
+        </header>
 
-      <main>
         <Section title={t(CV.sections.summary)}>
-          <p className="justify">{t(CV.summary)}</p>
+          <p>{t(CV.summary)}</p>
         </Section>
 
         <Section title={t(CV.sections.education)}>
@@ -92,7 +108,7 @@ export function CvPage() {
         </Section>
 
         <Section title={t(CV.sections.skills)}>
-          <dl>
+          <dl className="cv-skills">
             {CV.skills.map((s) => (
               <div key={s.label.en}>
                 <dt>{t(s.label)}</dt>
@@ -114,7 +130,7 @@ export function CvPage() {
             {t(CV.interests.value)}
           </p>
         </Section>
-      </main>
+      </article>
     </>
   )
 }

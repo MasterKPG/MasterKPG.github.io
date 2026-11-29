@@ -54,12 +54,10 @@ html {
 }
 
 body {
-  max-width: 44rem;
-  margin: 0 auto;
-  padding: 1.5rem 1rem 5rem;
+  margin: 0;
   color: #000;
   background: #fff;
-  font: 17px/1.4 'LM Roman 10', 'Latin Modern Roman', 'CMU Serif', Georgia, serif;
+  font: 17px/1.45 'LM Roman 10', 'Latin Modern Roman', 'CMU Serif', Georgia, serif;
   font-kerning: normal;
 }
 
@@ -67,28 +65,6 @@ h1,
 h2,
 .large {
   font-family: 'LM Roman 12', 'LM Roman 10', serif;
-}
-
-h1 {
-  margin: 1.5rem 0 0.4rem;
-  font-size: 1.728em;
-  line-height: 1.2;
-}
-
-h2 {
-  margin: 2em 0 0.5em;
-  font-size: 1.44em;
-  line-height: 1.2;
-}
-
-h2.sub {
-  margin-top: 1.6em;
-  font-size: 1.2em;
-}
-
-h3 {
-  margin: 0;
-  font-size: 1em;
 }
 
 p,
@@ -101,27 +77,25 @@ a {
   color: inherit;
 }
 
-.title {
-  text-align: center;
-}
-
-.large {
-  font-size: 1.2em;
-}
-
-.justify {
-  text-align: justify;
-  hyphens: auto;
+ul {
+  padding-left: 1.4em;
 }
 
 .bar {
   display: flex;
+  align-items: center;
   justify-content: space-between;
   gap: 1rem;
 }
 
 .bar > :only-child {
   margin-left: auto;
+}
+
+.bar > span {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
 }
 
 .lang {
@@ -133,25 +107,65 @@ a {
   cursor: pointer;
 }
 
-.entry {
-  margin-top: 0.8em;
+/* Portfolio: the whole width, entries on a grid. */
+.page {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 1.5rem clamp(1rem, 4vw, 3.5rem) 5rem;
 }
 
+.page h1 {
+  margin: 1rem 0 0.3rem;
+  font-size: clamp(2.4rem, 6vw, 3.6rem);
+  line-height: 1.1;
+}
+
+.page h2 {
+  margin: 2.2em 0 0.8em;
+  padding-bottom: 0.2em;
+  border-bottom: 1px solid #000;
+  font-size: 2em;
+  line-height: 1.2;
+}
+
+.page h3 {
+  margin: 0;
+  font-size: 1.2em;
+  line-height: 1.25;
+}
+
+.title {
+  text-align: center;
+}
+
+.large {
+  font-size: 1.25em;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+  gap: 1.75rem 3rem;
+  align-items: start;
+}
+
+/* Title on the left, date on the right of the same line, whatever the title length. */
 .entry-head {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0 1.5em;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 1em;
+  align-items: baseline;
 }
 
-ul {
-  padding-left: 1.4em;
+.entry-head > span {
+  max-width: 11em;
+  text-align: right;
 }
 
 /* The folded block: a small plain button. */
 summary {
   display: inline-block;
-  margin-top: 0.25em;
+  margin-top: 0.3em;
   padding: 0 0.4em;
   border: 1px solid #000;
   font-size: 0.85em;
@@ -183,12 +197,6 @@ details:not([open]) .when-open {
   height: auto;
 }
 
-dl > div {
-  display: grid;
-  grid-template-columns: 9em 1fr;
-  gap: 1em;
-}
-
 dt {
   font-weight: 700;
 }
@@ -197,24 +205,165 @@ dd {
   margin: 0;
 }
 
+/* CV: one long A4 sheet with the margins and sizes of latex/cv_*.tex (10pt article,
+   2.2cm margins), so the PDF is this page cut into pages. */
+.btn {
+  display: inline-block;
+  padding: 0.3em 0.9em;
+  border-radius: 4px;
+  background: #1d4ed8;
+  color: #fff;
+  text-decoration: none;
+}
+
+.btn:focus-visible {
+  outline: 2px solid #000;
+  outline-offset: 2px;
+}
+
+.cv-bar,
+.sheet {
+  box-sizing: border-box;
+  width: min(210mm, calc(100% - 2rem));
+  margin: 0 auto;
+}
+
+.cv-bar {
+  padding: 1.25rem 0 1rem;
+}
+
+.sheet {
+  min-height: 297mm;
+  margin-bottom: 3rem;
+  padding: 22mm;
+  border: 1px solid #000;
+  font-size: 10pt;
+  line-height: 12pt;
+  text-align: justify;
+  hyphens: auto;
+}
+
+.sheet a {
+  text-decoration-color: #999;
+  text-underline-offset: 2px;
+}
+
+.sheet h1,
+.sheet h2 {
+  font-weight: 700;
+  text-align: left;
+}
+
+.cv-head {
+  text-align: center;
+}
+
+.sheet .cv-head h1 {
+  margin: 0;
+  font-size: 17.28pt;
+  line-height: 20pt;
+  text-align: center;
+}
+
+.cv-headline {
+  margin: 5pt 0 7pt !important;
+  font-family: 'LM Roman 12', 'LM Roman 10', serif;
+  font-size: 12pt;
+  line-height: 14pt;
+}
+
+.cv-head {
+  margin-bottom: 8pt;
+}
+
+.cv-head p + p {
+  margin-top: 2pt;
+}
+
+.dot {
+  padding: 0 0.6em;
+}
+
+.sheet h2 {
+  margin: 18pt 0 11pt;
+  font-size: 14.4pt;
+  line-height: 17pt;
+}
+
+.cv-entry {
+  margin-top: 6pt;
+}
+
+.cv-line {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 1em;
+  text-align: left;
+}
+
+.sheet ul {
+  margin-top: 4pt;
+}
+
+/* itemize keeps \parsep (4pt) between items. */
+.sheet li + li {
+  margin-top: 4pt;
+}
+
+.cv-skills {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2pt 12pt;
+  text-align: left;
+}
+
+.cv-skills > div {
+  display: contents;
+}
+
+@media (max-width: 860px) {
+  .sheet {
+    min-height: 0;
+    padding: 1.25rem;
+    font-size: 11pt;
+    line-height: 14pt;
+    text-align: left;
+  }
+
+  .cv-bar {
+    flex-wrap: wrap;
+  }
+}
+
 @media (max-width: 560px) {
   body {
     font-size: 16px;
   }
 
-  .justify {
-    text-align: left;
+  .cv-skills {
+    display: block;
   }
 
-  dl > div {
-    display: block;
-    margin-bottom: 0.3em;
+  .cv-skills dd {
+    margin-bottom: 3pt;
   }
 }
 
 @media print {
+  @page {
+    size: A4;
+    margin: 0;
+  }
+
   .bar {
     display: none;
+  }
+
+  .sheet {
+    width: auto;
+    margin: 0;
+    border: 0;
   }
 
   a {
