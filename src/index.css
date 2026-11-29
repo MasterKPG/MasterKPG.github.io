@@ -1,167 +1,223 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
-/* ================================================
-   Design tokens: "blueprint"
-   Ink neutrals with a hint of navy, like a technical drawing, and one accent:
-   blueprint blue. Blue says trust, and it is the colour of the drawings and the
-   Lucent and Plain banners. It marks what is live or interactive (the primary
-   button, links on hover, focus, "in progress", the award), nothing else.
-   Values are RGB triplets so Tailwind can add an alpha: rgb(var(--fg) / 0.5).
-   ================================================ */
-:root {
-  --bg: 11 15 23;              /* #0b0f17, navy-black */
-  --surface: 20 27 39;         /* #141b27, cards and the nav, one clear step up */
-  --surface-2: 30 39 54;       /* #1e2736, hover and pressed */
-  --fg: 230 234 242;           /* #e6eaf2 */
-  --muted: 148 160 180;        /* #94a0b4, 7.3:1 on --bg */
-  --rule: 31 40 54;            /* #1f2836, hairlines */
-  --rule-strong: 53 65 87;     /* #354157, outlines */
-  --accent: 122 162 255;       /* #7aa2ff, blueprint blue, 7.5:1 on --bg */
-  --on-accent: 11 15 23;
-  --scrim: 0 0 0;
+/* Set like a LaTeX article: Latin Modern, black on white, no effects. The fonts are subsets of
+   MiKTeX's lmodern files, served from /public/fonts. */
+@font-face {
+  font-family: 'LM Roman 10';
+  src: url('/fonts/lmroman10-regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
 }
 
-.light {
-  --bg: 245 246 248;           /* #f5f6f8, drawing paper */
-  --surface: 255 255 255;
-  --surface-2: 233 236 241;
-  --fg: 15 23 38;              /* #0f1726, ink */
-  --muted: 86 97 117;          /* #566175, 5.8:1 on --bg */
-  --rule: 221 225 232;
-  --rule-strong: 190 197 209;
-  --accent: 29 78 216;         /* #1d4ed8, deep blue, 6.4:1 on --bg, white on it 6.7:1 */
-  --on-accent: 255 255 255;
-  --scrim: 15 23 38;
+@font-face {
+  font-family: 'LM Roman 10';
+  src: url('/fonts/lmroman10-bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
 }
 
-@layer base {
-  html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 4.5rem;
-    -webkit-text-size-adjust: 100%;
-  }
+@font-face {
+  font-family: 'LM Roman 10';
+  src: url('/fonts/lmroman10-italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
 
+@font-face {
+  font-family: 'LM Roman 10';
+  src: url('/fonts/lmroman10-bolditalic.woff2') format('woff2');
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'LM Roman 12';
+  src: url('/fonts/lmroman12-regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'LM Roman 12';
+  src: url('/fonts/lmroman12-bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+html {
+  color-scheme: light;
+  background: #fff;
+}
+
+body {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 5rem;
+  color: #000;
+  background: #fff;
+  font: 17px/1.4 'LM Roman 10', 'Latin Modern Roman', 'CMU Serif', Georgia, serif;
+  font-kerning: normal;
+}
+
+h1,
+h2,
+.large {
+  font-family: 'LM Roman 12', 'LM Roman 10', serif;
+}
+
+h1 {
+  margin: 1.5rem 0 0.4rem;
+  font-size: 1.728em;
+  line-height: 1.2;
+}
+
+h2 {
+  margin: 2em 0 0.5em;
+  font-size: 1.44em;
+  line-height: 1.2;
+}
+
+h2.sub {
+  margin-top: 1.6em;
+  font-size: 1.2em;
+}
+
+h3 {
+  margin: 0;
+  font-size: 1em;
+}
+
+p,
+ul,
+dl {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+.title {
+  text-align: center;
+}
+
+.large {
+  font-size: 1.2em;
+}
+
+.justify {
+  text-align: justify;
+  hyphens: auto;
+}
+
+.bar {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.bar > :only-child {
+  margin-left: auto;
+}
+
+.lang {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.entry {
+  margin-top: 0.8em;
+}
+
+.entry-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 1.5em;
+}
+
+ul {
+  padding-left: 1.4em;
+}
+
+/* The folded block: a small plain button. */
+summary {
+  display: inline-block;
+  margin-top: 0.25em;
+  padding: 0 0.4em;
+  border: 1px solid #000;
+  font-size: 0.85em;
+  cursor: pointer;
+  list-style: none;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+details[open] .when-closed,
+details:not([open]) .when-open {
+  display: none;
+}
+
+.more {
+  margin-top: 0.4em;
+}
+
+.more > * + * {
+  margin-top: 0.5em;
+}
+
+.more img,
+.more video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+dl > div {
+  display: grid;
+  grid-template-columns: 9em 1fr;
+  gap: 1em;
+}
+
+dt {
+  font-weight: 700;
+}
+
+dd {
+  margin: 0;
+}
+
+@media (max-width: 560px) {
   body {
-    @apply font-body antialiased;
-    background-color: rgb(var(--bg));
-    color: rgb(var(--fg));
     font-size: 16px;
-    line-height: 1.6;
-    overflow-x: hidden;
-    transition: background-color 0.3s ease, color 0.3s ease;
   }
 
-  ::selection {
-    background: rgb(var(--accent) / 0.3);
+  .justify {
+    text-align: left;
   }
 
-  :focus-visible {
-    outline: 2px solid rgb(var(--accent));
-    outline-offset: 3px;
-    border-radius: 2px;
+  dl > div {
+    display: block;
+    margin-bottom: 0.3em;
   }
 }
 
-@layer components {
-  /* Large type: tight tracking and leading. Body text keeps the font's own spacing. */
-  .display {
-    @apply font-display font-medium;
-    letter-spacing: -0.025em;
-    line-height: 1.08;
+@media print {
+  .bar {
+    display: none;
   }
 
-  /* Dates and counts: small, medium weight, tabular figures. */
-  .meta {
-    @apply text-[13px] font-medium leading-5;
-    font-variant-numeric: tabular-nums;
-    letter-spacing: 0;
-  }
-
-  /* Buttons. Primary is solid accent, secondary an outline; both 44px tall. */
-  .btn {
-    @apply inline-flex h-11 items-center justify-center gap-2 whitespace-nowrap rounded-md px-5 text-[15px] font-medium;
-    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.1s ease;
-  }
-
-  .btn:active {
-    transform: translateY(1px);
-  }
-
-  /* The one place the accent fills a surface: the main action. */
-  .btn-primary {
-    background: rgb(var(--accent));
-    color: rgb(var(--on-accent));
-  }
-
-  .btn-primary:hover {
-    background: rgb(var(--accent) / 0.85);
-  }
-
-  .btn-secondary {
-    border: 1px solid rgb(var(--rule-strong));
-    color: rgb(var(--fg));
-  }
-
-  .btn-secondary:hover {
-    border-color: rgb(var(--fg));
-    background: rgb(var(--surface-2) / 0.6);
-  }
-
-  .btn-sm {
-    @apply h-9 px-3.5 text-sm;
-  }
-
-  /* A small label that is not a button: technologies, status. */
-  .chip {
-    @apply inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium leading-5;
-    border-color: rgb(var(--rule));
-    color: rgb(var(--muted));
-  }
-
-  .chip-accent {
-    border-color: rgb(var(--accent) / 0.5);
-    color: rgb(var(--accent));
-  }
-
-  /* A raised surface: one step above the page, hairline border, no blur. */
-  .panel {
-    background: rgb(var(--surface));
-    border: 1px solid rgb(var(--rule));
-    border-radius: 16px;
-  }
-
-  /* Inline text link: underline in the rule colour, accent on hover. */
-  .link {
-    text-decoration: underline;
-    text-decoration-color: rgb(var(--rule-strong));
-    text-decoration-thickness: 1px;
-    text-underline-offset: 4px;
-    transition: color 0.2s ease, text-decoration-color 0.2s ease;
-  }
-
-  .link:hover {
-    color: rgb(var(--accent));
-    text-decoration-color: rgb(var(--accent));
-  }
-
-  /* The nav once the page has scrolled: blurred page colour and a hairline below. */
-  .nav-solid {
-    background: rgb(var(--bg) / 0.82);
-    backdrop-filter: blur(12px) saturate(140%);
-    -webkit-backdrop-filter: blur(12px) saturate(140%);
-    border-color: rgb(var(--rule));
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
-    scroll-behavior: auto !important;
+  a {
+    text-decoration: none;
   }
 }

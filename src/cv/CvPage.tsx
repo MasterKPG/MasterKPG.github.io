@@ -1,70 +1,27 @@
 import type { ReactNode } from 'react'
 import { useLang } from '@/lib/i18n'
-import { Nav } from '@/components/sections/Nav'
-import { Footer } from '@/components/sections/Footer'
-import { Reveal } from '@/components/ui/Reveal'
-import { CV, type CvEntry, type Rich } from './cv-data'
+import { COPY } from '@/lib/content'
+import { EntryHead, LangSwitch, RichText } from '@/lib/ui'
+import { CV, type CvEntry } from './cv-data'
 
-const UI = {
-  title: { en: 'Curriculum vitae', fr: 'Curriculum vitae' },
-  download: { en: 'Download PDF', fr: 'Télécharger le PDF' },
-}
-
-/** Renders plain text, or segments where some are links (projects open on the portfolio). */
-function RichText({ value }: { value: Rich }) {
-  const { t } = useLang()
-  if (!Array.isArray(value)) return <>{t(value)}</>
-  return (
-    <>
-      {value.map((seg, i) =>
-        'href' in seg ? (
-          <a
-            key={i}
-            href={seg.href}
-            target={seg.href.startsWith('http') ? '_blank' : undefined}
-            rel="noreferrer"
-          >
-            {t(seg.text)}
-          </a>
-        ) : (
-          <span key={i}>{t(seg)}</span>
-        ),
-      )}
-    </>
-  )
-}
-
-const plain = (value: Rich) =>
-  Array.isArray(value) ? value.map((s) => ('href' in s ? s.text.en : s.en)).join('') : value.en
-
-/** \section*: bold, \Large, with LaTeX's generous space above and tighter space below. */
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="mt-[1.9em]">
-      <h2 className="tex-big mb-[0.6em] text-[1.44em] font-bold leading-tight">{title}</h2>
+    <section>
+      <h2>{title}</h2>
       {children}
     </section>
   )
 }
 
-/** The \entry macro: bold title, then the place in italics with the dates flush right. */
 function Entry({ e }: { e: CvEntry }) {
   const { t } = useLang()
   return (
-    <div className="mt-[0.55em]">
-      <p className="font-bold">
-        <RichText value={e.title} />
-      </p>
-      <p className="flex flex-wrap justify-between gap-x-6">
-        <i>
-          <RichText value={e.org} />
-        </i>
-        {t(e.date) && <span>{t(e.date)}</span>}
-      </p>
+    <div className="entry">
+      <EntryHead title={<RichText value={e.title} />} date={t(e.date)} sub={<RichText value={e.org} />} />
       {e.bullets && (
-        <ul className="tex-itemize">
-          {e.bullets.map((b) => (
-            <li key={plain(b)}>
+        <ul>
+          {e.bullets.map((b, i) => (
+            <li key={i}>
               <RichText value={b} />
             </li>
           ))}
@@ -76,106 +33,88 @@ function Entry({ e }: { e: CvEntry }) {
 
 export function CvPage() {
   const { t, lang } = useLang()
+  const sep = lang === 'fr' ? ' : ' : ': '
 
   return (
     <>
-      <Nav base="../" current="cv" />
-      <span id="top" />
+      <nav className="bar">
+        <a href="../">{t(COPY.portfolio)}</a>
+        <span>
+          <a href={`../${CV.pdf[lang]}`} download>
+            {t(COPY.pdf)}
+          </a>{' '}
+          · <LangSwitch />
+        </span>
+      </nav>
 
-      <main id="main" className="mx-auto max-w-page px-5 pb-24 pt-32 sm:px-8 md:pt-40">
-        <Reveal>
-          <div className="tex-chrome mx-auto flex max-w-[52rem] flex-wrap items-end justify-between gap-6">
-            <h1 className="display text-[2rem] sm:text-[2.75rem]">{t(UI.title)}</h1>
-            <a href={`../${CV.pdf[lang]}`} download className="btn btn-primary btn-sm">
-              <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                <path d="M12 4v11M7 10l5 5 5-5M5 20h14" />
-              </svg>
-              {t(UI.download)}
-            </a>
-          </div>
-        </Reveal>
+      <header className="title">
+        <h1>{CV.name}</h1>
+        <p className="large">{t(CV.headline)}</p>
+        {CV.contact.map((line) => (
+          <p key={line[0].label}>
+            {line.map((c, i) => (
+              <span key={c.label}>
+                {i > 0 && ' · '}
+                {c.href ? (
+                  <a href={c.href} target={c.href.startsWith('http') ? '_blank' : undefined} rel="noreferrer">
+                    {c.label}
+                  </a>
+                ) : (
+                  c.label
+                )}
+              </span>
+            ))}
+          </p>
+        ))}
+      </header>
 
-        <Reveal delay={0.08}>
-          <article lang={lang} className="tex-paper mx-auto mt-10 max-w-[52rem] px-5 py-10 sm:px-14 sm:py-14">
-            <header className="text-center">
-              <h2 className="tex-big text-[1.728em] font-bold leading-tight">{CV.name}</h2>
-              <p className="tex-big mt-[0.35em] text-[1.2em]">{t(CV.headline)}</p>
-              <div className="mt-[0.6em]">
-                {CV.contact.map((line) => (
-                  <p key={line[0].label} className="flex flex-col items-center sm:flex-row sm:flex-wrap sm:justify-center sm:gap-x-[1.2em]">
-                    {line.map((c, i) => (
-                      <span key={c.label}>
-                        {i > 0 && (
-                          <span aria-hidden className="mr-[1.2em] hidden sm:inline">
-                            ·
-                          </span>
-                        )}
-                        {c.href ? (
-                          <a href={c.href} target={c.href.startsWith('http') ? '_blank' : undefined} rel="noreferrer">
-                            {c.label}
-                          </a>
-                        ) : (
-                          c.label
-                        )}
-                      </span>
-                    ))}
-                  </p>
-                ))}
+      <main>
+        <Section title={t(CV.sections.summary)}>
+          <p className="justify">{t(CV.summary)}</p>
+        </Section>
+
+        <Section title={t(CV.sections.education)}>
+          {CV.education.map((e, i) => (
+            <Entry key={i} e={e} />
+          ))}
+        </Section>
+
+        <Section title={t(CV.sections.experience)}>
+          {CV.experience.map((e, i) => (
+            <Entry key={i} e={e} />
+          ))}
+        </Section>
+
+        <Section title={t(CV.sections.projects)}>
+          {CV.projects.map((e, i) => (
+            <Entry key={i} e={e} />
+          ))}
+        </Section>
+
+        <Section title={t(CV.sections.skills)}>
+          <dl>
+            {CV.skills.map((s) => (
+              <div key={s.label.en}>
+                <dt>{t(s.label)}</dt>
+                <dd>{t(s.value)}</dd>
               </div>
-            </header>
+            ))}
+          </dl>
+        </Section>
 
-            <Section title={t(CV.sections.summary)}>
-              <p className="tex-justify">{t(CV.summary)}</p>
-            </Section>
-
-            <Section title={t(CV.sections.education)}>
-              {CV.education.map((e) => (
-                <Entry key={plain(e.title)} e={e} />
-              ))}
-            </Section>
-
-            <Section title={t(CV.sections.experience)}>
-              {CV.experience.map((e) => (
-                <Entry key={plain(e.title) + e.date.en} e={e} />
-              ))}
-            </Section>
-
-            <Section title={t(CV.sections.projects)}>
-              {CV.projects.map((e) => (
-                <Entry key={plain(e.title)} e={e} />
-              ))}
-            </Section>
-
-            <Section title={t(CV.sections.skills)}>
-              <dl className="grid grid-cols-1 gap-x-[1.2em] gap-y-[0.25em] sm:grid-cols-[auto_1fr]">
-                {CV.skills.map((s) => (
-                  <div key={s.label.en} className="contents">
-                    <dt className="font-bold">{t(s.label)}</dt>
-                    <dd className="mb-[0.3em] sm:mb-0">{t(s.value)}</dd>
-                  </div>
-                ))}
-              </dl>
-            </Section>
-
-            <Section title={t(CV.sections.languages)}>
-              <p>
-                <b>{t(CV.languages.label)}</b>
-                {lang === 'fr' ? ' : ' : ': '}
-                {t(CV.languages.value)}
-              </p>
-              <p>
-                <b>{t(CV.interests.label)}</b>
-                {lang === 'fr' ? ' : ' : ': '}
-                {t(CV.interests.value)}
-              </p>
-            </Section>
-          </article>
-        </Reveal>
+        <Section title={t(CV.sections.languages)}>
+          <p>
+            <b>{t(CV.languages.label)}</b>
+            {sep}
+            {t(CV.languages.value)}
+          </p>
+          <p>
+            <b>{t(CV.interests.label)}</b>
+            {sep}
+            {t(CV.interests.value)}
+          </p>
+        </Section>
       </main>
-
-      <div className="tex-chrome">
-        <Footer base="../" />
-      </div>
     </>
   )
 }
