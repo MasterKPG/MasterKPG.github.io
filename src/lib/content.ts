@@ -29,6 +29,27 @@ const code = (href: string): ProjectLink => ({ label: { en: 'Source code', fr: '
 
 export const PROJECTS: Project[] = [
   {
+    id: 'rust-glass',
+    title: 'rust-glass',
+    period: { en: 'Nov 2026 to present', fr: "Nov. 2026 à aujourd'hui" },
+    inProgress: true,
+    tags: ['Rust', 'wgpu', 'winit', 'AccessKit'],
+    note: {
+      en: 'Reached #1 on two Reddit communities and was featured on several Rust development sites.',
+      fr: 'Arrivé n°1 sur deux communautés Reddit et présenté sur plusieurs sites de développement Rust.',
+    },
+    description: {
+      en: 'A GPU rendered UI framework for Rust in the style of Liquid Glass, with an immediate mode API like egui. Glass refracts, blurs and tints whatever is behind it, including other glass, and shapes fuse like drops of liquid. All motion runs on springs. Keyboard focus, screen readers through AccessKit, text fields with undo and input methods, drag and drop, and lists of any length. It redraws only what changed, so an idle window uses no CPU. Published on crates.io under MIT or Apache-2.0.',
+      fr: "Un framework d'interface pour Rust rendu sur GPU dans le style Liquid Glass, avec une API en mode immédiat comme egui. Le verre réfracte, floute et teinte ce qui se trouve derrière lui, y compris d'autre verre, et les formes fusionnent comme des gouttes. Toutes les animations reposent sur des ressorts. Focus clavier, lecteurs d'écran via AccessKit, champs de texte avec annulation et méthodes de saisie, glisser-déposer et listes de toute longueur. Il ne redessine que ce qui change, donc une fenêtre au repos n'utilise pas le CPU. Publié sur crates.io sous licence MIT ou Apache-2.0.",
+    },
+    links: [
+      code('https://github.com/MasterKPG/rust-glass'),
+      { label: { en: 'crates.io', fr: 'crates.io' }, href: 'https://crates.io/crates/rust-glass' },
+      { label: { en: 'Documentation', fr: 'Documentation' }, href: 'https://docs.rs/rust-glass' },
+    ],
+    cover: 'assets/covers/rust-glass.webp',
+  },
+  {
     id: 'solibox',
     title: 'Solibox',
     period: { en: 'Mar 2025 to present', fr: "Mars 2025 à aujourd'hui" },

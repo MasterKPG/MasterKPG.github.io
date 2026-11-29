@@ -180,6 +180,27 @@ export const CV = {
   projects: [
     {
       title: [
+        project('rust-glass', same('rust-glass')),
+        { en: ', GPU rendered UI framework for Rust', fr: ", framework d'interface pour Rust rendu sur GPU" },
+      ],
+      org: [
+        { en: 'Personal project, ', fr: 'Projet personnel, ' },
+        link(same('github.com/MasterKPG/rust-glass'), 'https://github.com/MasterKPG/rust-glass'),
+      ],
+      date: { en: 'Nov 2026 to present', fr: "Nov. 2026 à aujourd'hui" },
+      bullets: [
+        {
+          en: 'Liquid Glass style controls drawn with wgpu behind an immediate mode API; published on crates.io.',
+          fr: 'Contrôles dans le style Liquid Glass dessinés avec wgpu derrière une API en mode immédiat ; publié sur crates.io.',
+        },
+        {
+          en: 'Reached #1 on two Reddit communities and was featured on several Rust development sites.',
+          fr: 'Arrivé n°1 sur deux communautés Reddit et présenté sur plusieurs sites de développement Rust.',
+        },
+      ],
+    },
+    {
+      title: [
         project('neurolith', same('Neurolith')),
         { en: ', crypto token analytics platform', fr: ", plateforme d'analyse de tokens crypto" },
       ],
@@ -189,10 +210,6 @@ export const CV = {
         {
           en: "Website, Discord bot and analysis engine: from a contract address, market data, a safety scan and an AI read give the odds behind a Buy, Don't buy or Wait call.",
           fr: "Site web, bot Discord et moteur d'analyse : à partir de l'adresse d'un contrat, données de marché, analyse de sécurité et lecture par IA donnent les probabilités derrière Acheter, Ne pas acheter ou Attendre.",
-        },
-        {
-          en: 'Odds start from what 3,500 pump.fun graduates did at the same stage; wallet profit and loss on five chains; every call logged with its outcome.',
-          fr: "Probabilités tirées de ce qu'ont fait 3 500 tokens sortis de pump.fun au même stade ; gains et pertes de portefeuilles sur cinq blockchains.",
         },
       ],
     },
@@ -208,12 +225,8 @@ export const CV = {
       date: { en: 'Oct 2026 to present', fr: "Oct. 2026 à aujourd'hui" },
       bullets: [
         {
-          en: 'Aims to give Linux a new, coherent interface with a glassmorphism design: menu bar, Dock, Control Center, Spotlight, notifications and System Settings for Debian 13.',
-          fr: 'Vise à donner à Linux une interface nouvelle et cohérente au design glassmorphism : barre de menus, Dock, centre de contrôle, Spotlight, notifications et Réglages pour Debian 13.',
-        },
-        {
-          en: 'Glass made by the ShojiWM Wayland compositor (built from source in Rust, configured in TypeScript) with a Quickshell (QML) shell; C helpers, GLSL effects, full git history.',
-          fr: 'Verre produit par le compositeur Wayland ShojiWM (compilé depuis les sources en Rust, configuré en TypeScript) avec un shell Quickshell (QML) ; utilitaires C, effets GLSL.',
+          en: 'Menu bar, Dock, Control Center, Spotlight and System Settings for Debian 13, on the ShojiWM Wayland compositor (Rust, configured in TypeScript) with a Quickshell (QML) shell.',
+          fr: 'Barre de menus, Dock, centre de contrôle, Spotlight et Réglages pour Debian 13, sur le compositeur Wayland ShojiWM (Rust, configuré en TypeScript) avec un shell Quickshell (QML).',
         },
       ],
     },
@@ -329,10 +342,6 @@ export const CV = {
             fr: ' : duel de précision sur Roblox, architecture asynchrone, game design complet.',
           },
         ],
-        {
-          en: 'Project management coursework (Ada Lovelace challenge): risk analysis with a criticality matrix.',
-          fr: 'Cours de gestion de projet (défi Ada Lovelace) : analyse des risques avec une matrice de criticité.',
-        },
       ],
     },
   ] as CvEntry[],
