@@ -149,6 +149,17 @@ ul {
   align-items: start;
 }
 
+/* Experience and education: one column, newest first. */
+.stack {
+  display: grid;
+  gap: 1.5rem;
+  max-width: 64rem;
+}
+
+.stack .entry-head > span {
+  max-width: none;
+}
+
 /* Title on the left, date on the right of the same line, whatever the title length. */
 .entry-head {
   display: grid;

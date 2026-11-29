@@ -119,6 +119,53 @@ export const CV = {
 
   experience: [
     {
+      title: {
+        en: 'Web development intern, stage ouvrier (remote from France)',
+        fr: 'Stage ouvrier en développement web (à distance depuis la France)',
+      },
+      org: { en: 'AXIOM Smart Systems, Casablanca, Morocco', fr: 'AXIOM Smart Systems, Casablanca, Maroc' },
+      date: { en: '13 Aug to 14 Sep 2026', fr: '13 août au 14 sept. 2026' },
+      bullets: [
+        {
+          en: 'Worker internship: discovering the workplace and how engineers work.',
+          fr: "Découverte du monde du travail et du métier d'ingénieur.",
+        },
+        {
+          en: 'Learned to maintain and update React websites (Framer, HTML, CSS, JavaScript).',
+          fr: 'Apprentissage de la maintenance de sites React (Framer, HTML, CSS, JavaScript).',
+        },
+      ],
+    },
+    {
+      title: { en: 'Event host', fr: "Hôte d'accueil événementiel" },
+      org: {
+        en: 'City One and Carré Magique (performing arts venue), Lannion, France',
+        fr: 'City One et Carré Magique (scène de spectacle vivant), Lannion',
+      },
+      date: { en: 'Oct 2025 to present', fr: "Oct. 2025 à aujourd'hui" },
+      bullets: [
+        {
+          en: 'City One (since Oct 2025): ticket scanning, crowd flow, seating and cloakroom in a 2,000-seat venue.',
+          fr: 'City One (depuis oct. 2025) : billetterie, flux, placement et vestiaire, salle de 2 000 places.',
+        },
+        {
+          en: 'Carré Magique (from Nov 2026): welcoming audiences, checking tickets, monitoring the venue.',
+          fr: 'Carré Magique (à partir de nov. 2026) : accueil du public, contrôle des billets, surveillance.',
+        },
+      ],
+    },
+    {
+      title: { en: 'Student library assistant', fr: 'Moniteur étudiant de bibliothèque' },
+      org: { en: 'ENSSAT library, Lannion, France', fr: "Bibliothèque de l'ENSSAT, Lannion" },
+      date: { en: 'Sep 2025 to present', fr: "Sept. 2025 à aujourd'hui" },
+      bullets: [
+        {
+          en: 'Loans, returns, shelving and helping users, with fixed hours alongside a full-time engineering course load.',
+          fr: "Prêts, retours, rangement et accueil des usagers, en parallèle d'une formation à temps plein.",
+        },
+      ],
+    },
+    {
       title: [
         {
           en: 'Lead developer and technical coordinator (volunteer), ',
@@ -147,53 +194,6 @@ export const CV = {
           link(same('Ouest-France'), OUEST_FRANCE),
           same('.'),
         ],
-      ],
-    },
-    {
-      title: { en: 'Event host', fr: "Hôte d'accueil événementiel" },
-      org: {
-        en: 'City One and Carré Magique (performing arts venue), Lannion, France',
-        fr: 'City One et Carré Magique (scène de spectacle vivant), Lannion',
-      },
-      date: { en: 'Oct 2025 to present', fr: "Oct. 2025 à aujourd'hui" },
-      bullets: [
-        {
-          en: 'City One (since Oct 2025): ticket scanning, crowd flow, seating and cloakroom in a 2,000-seat venue.',
-          fr: 'City One (depuis oct. 2025) : billetterie, flux, placement et vestiaire, salle de 2 000 places.',
-        },
-        {
-          en: 'Carré Magique (from Nov 2026): welcoming audiences, checking tickets, monitoring the venue.',
-          fr: 'Carré Magique (à partir de nov. 2026) : accueil du public, contrôle des billets, surveillance.',
-        },
-      ],
-    },
-    {
-      title: {
-        en: 'Web development intern, stage ouvrier (remote from France)',
-        fr: 'Stage ouvrier en développement web (à distance depuis la France)',
-      },
-      org: { en: 'AXIOM Smart Systems, Casablanca, Morocco', fr: 'AXIOM Smart Systems, Casablanca, Maroc' },
-      date: { en: '13 Aug to 14 Sep 2026', fr: '13 août au 14 sept. 2026' },
-      bullets: [
-        {
-          en: 'Worker internship: discovering the workplace and how engineers work.',
-          fr: "Découverte du monde du travail et du métier d'ingénieur.",
-        },
-        {
-          en: 'Learned to maintain and update React websites (Framer, HTML, CSS, JavaScript).',
-          fr: 'Apprentissage de la maintenance de sites React (Framer, HTML, CSS, JavaScript).',
-        },
-      ],
-    },
-    {
-      title: { en: 'Student library assistant', fr: 'Moniteur étudiant de bibliothèque' },
-      org: { en: 'ENSSAT library, Lannion, France', fr: "Bibliothèque de l'ENSSAT, Lannion" },
-      date: { en: 'Sep 2025 to present', fr: "Sept. 2025 à aujourd'hui" },
-      bullets: [
-        {
-          en: 'Loans, returns, shelving and helping users, with fixed hours alongside a full-time engineering course load.',
-          fr: "Prêts, retours, rangement et accueil des usagers, en parallèle d'une formation à temps plein.",
-        },
       ],
     },
   ] as CvEntry[],

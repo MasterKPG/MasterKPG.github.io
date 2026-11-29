@@ -104,7 +104,7 @@ function Page() {
 
         <section id="experience">
           <h2>{t(COPY.experience)}</h2>
-          <div className="grid">
+          <div className="stack">
             {CV.experience.map((e, i) => (
               <CvRow key={i} e={e} />
             ))}
@@ -113,7 +113,7 @@ function Page() {
 
         <section id="education">
           <h2>{t(COPY.education)}</h2>
-          <div className="grid">
+          <div className="stack">
             {CV.education.map((e, i) => (
               <CvRow key={i} e={e} />
             ))}
