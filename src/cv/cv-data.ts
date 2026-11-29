@@ -28,6 +28,10 @@ const link = (text: Bi, href: string): Seg => ({ text, href })
 const project = (id: string, text: Bi): Seg => link(text, `../#project-${id}`)
 
 const PIEED = 'https://pieed.wordpress.com/category/editions-du-pieed/pieed-2026/'
+const CCINP = 'https://www.concours-commun-inp.fr/fr/index.html'
+const MINES_TELECOM = 'https://www.concours-mines-telecom.fr/'
+const REDDIT_CGP = 'https://www.reddit.com/r/coolgithubprojects/comments/1y5lwr6/liquid_glass_in_rust/'
+const REDDIT_MIR = 'https://www.reddit.com/r/madeinrust/comments/1y5lwok/liquid_glass_in_rust/'
 const OUEST_FRANCE =
   'https://www.ouest-france.fr/associations/quel-est-limpact-de-votre-telephone-cette-association-bretonne-le-montre-grace-a-solibox-sa-mallette-pedagogique-d03753e6-b826-11f1-ad16-43b274a58389'
 
@@ -99,6 +103,16 @@ export const CV = {
           en: 'Two-year intensive program preparing for the engineering school entrance exams.',
           fr: "Deux années de formation intensive préparant aux concours des écoles d'ingénieurs.",
         },
+        [
+          { en: 'Passed the ', fr: 'Admis aux concours ' },
+          link(same('CCINP'), CCINP),
+          { en: ' and ', fr: ' et ' },
+          link(same('Mines-Télécom'), MINES_TELECOM),
+          {
+            en: ' entrance exams, then chose ENSSAT, a graduate engineering school in Lannion, part of Université de Rennes.',
+            fr: ", puis choix de l'ENSSAT, école d'ingénieurs à Lannion, membre de l'Université de Rennes.",
+          },
+        ],
       ],
     },
   ] as CvEntry[],
@@ -154,20 +168,27 @@ export const CV = {
       ],
     },
     {
-      title: { en: 'Web development intern (remote)', fr: 'Stagiaire en développement web (à distance)' },
-      org: { en: 'One-month internship', fr: "Stage d'un mois" },
-      date: { en: 'Aug 2026', fr: 'Août 2026' },
+      title: {
+        en: 'Web development intern, stage ouvrier (remote from France)',
+        fr: 'Stage ouvrier en développement web (à distance depuis la France)',
+      },
+      org: { en: 'AXIOM Smart Systems, Casablanca, Morocco', fr: 'AXIOM Smart Systems, Casablanca, Maroc' },
+      date: { en: '13 Aug to 14 Sep 2026', fr: '13 août au 14 sept. 2026' },
       bullets: [
         {
-          en: 'Maintained and updated a website with Framer, React, HTML, CSS and JavaScript.',
-          fr: "Maintenance et mise à jour d'un site web avec Framer, React, HTML, CSS et JavaScript.",
+          en: 'Worker internship: discovering the workplace and how engineers work.',
+          fr: "Découverte du monde du travail et du métier d'ingénieur.",
+        },
+        {
+          en: 'Learned to maintain and update React websites (Framer, HTML, CSS, JavaScript).',
+          fr: 'Apprentissage de la maintenance de sites React (Framer, HTML, CSS, JavaScript).',
         },
       ],
     },
     {
       title: { en: 'Student library assistant', fr: 'Moniteur étudiant de bibliothèque' },
       org: { en: 'ENSSAT library, Lannion, France', fr: "Bibliothèque de l'ENSSAT, Lannion" },
-      date: { en: 'Sep 2025 to Jun 2026', fr: 'Sept. 2025 à juin 2026' },
+      date: { en: 'Sep 2025 to present', fr: "Sept. 2025 à aujourd'hui" },
       bullets: [
         {
           en: 'Loans, returns, shelving and helping users, with fixed hours alongside a full-time engineering course load.',
@@ -193,10 +214,16 @@ export const CV = {
           en: 'Liquid Glass style controls drawn with wgpu behind an immediate mode API; published on crates.io.',
           fr: 'Contrôles dans le style Liquid Glass dessinés avec wgpu derrière une API en mode immédiat ; publié sur crates.io.',
         },
-        {
-          en: 'Reached #1 on two Reddit communities and was featured on several Rust development sites.',
-          fr: 'Arrivé n°1 sur deux communautés Reddit et présenté sur plusieurs sites de développement Rust.',
-        },
+        [
+          { en: 'Reached #1 on ', fr: 'Arrivé n°1 sur ' },
+          link(same('r/coolgithubprojects'), REDDIT_CGP),
+          { en: ' and ', fr: ' et ' },
+          link(same('r/madeinrust'), REDDIT_MIR),
+          {
+            en: ', featured on several Rust development sites.',
+            fr: ', présenté sur plusieurs sites de développement Rust.',
+          },
+        ],
       ],
     },
     {
